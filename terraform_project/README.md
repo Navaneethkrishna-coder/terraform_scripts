@@ -1,111 +1,47 @@
-# Automated AWS Infrastructure Deployment using Terraform
+# AWS Infrastructure Automation using Terraform
 
-## 📌 Project Overview
+## 📌 Overview
 
-This project demonstrates how to provision AWS infrastructure using **Terraform (Infrastructure as Code)**. The infrastructure includes an **EC2 instance**, a **Security Group**, and an **S3 bucket**. The EC2 instance is automatically configured to install and start **Nginx** using a User Data script during launch.
-
-This project is designed as a beginner-friendly DevOps project and showcases Terraform fundamentals, AWS resource provisioning, and infrastructure automation.
+This project demonstrates Infrastructure as Code (IaC) using Terraform to automate the provisioning of AWS resources. It creates an EC2 instance, an S3 bucket with versioning enabled, and configures a Security Group. During instance launch, Nginx is automatically installed using a User Data script.
 
 ---
 
-## 🎯 Project Objectives
+## 🚀 Features
 
-- Provision AWS infrastructure using Terraform.
-- Launch an EC2 instance automatically.
-- Create and configure a Security Group.
-- Create an S3 bucket with versioning enabled.
-- Install and start Nginx automatically using User Data.
-- Manage infrastructure using Infrastructure as Code (IaC).
-- Store the project in GitHub for version control.
+- Launch an EC2 instance
+- Create an S3 bucket with versioning
+- Configure a Security Group (SSH & HTTP)
+- Automatically install and start Nginx
+- Manage infrastructure using Terraform
 
 ---
 
-## 🛠 Technologies Used
+## 🛠 Technologies
 
 - Terraform
 - AWS EC2
 - AWS S3
 - AWS Security Groups
-- Ubuntu Linux
+- Ubuntu
 - Nginx
-- Git
-- GitHub
 
 ---
 
-## 📁 Project Structure
+## 📂 Project Structure
 
 ```
-terraform-nginx-project/
-│
+terraform-aws-ec2-s3-nginx/
 ├── main.tf
 ├── input.tf
 ├── output.tf
-├── terraform.tfvars
 ├── userdata.sh
-├── README.md
-└── .gitignore
+├── .gitignore
+└── README.md
 ```
 
 ---
 
-## 🚀 Resources Created
-
-### EC2 Instance
-
-- Launches an Ubuntu EC2 instance.
-- Uses a specified key pair for SSH access.
-- Automatically executes a User Data script.
-
-### Security Group
-
-Allows:
-
-- SSH (Port 22)
-- HTTP (Port 80)
-
-Outbound:
-
-- All traffic allowed.
-
-### S3 Bucket
-
-- Creates an S3 bucket.
-- Enables bucket versioning.
-
-### User Data
-
-During EC2 launch, Terraform executes:
-
-- Update package repositories
-- Install Nginx
-- Enable the Nginx service
-- Start the Nginx service
-
----
-
-## 📥 Input Variables
-
-| Variable | Description |
-|----------|-------------|
-| aws_region | AWS Region |
-| ami_id | Ubuntu AMI ID |
-| instance_type | EC2 Instance Type |
-| bucket_name | Unique S3 Bucket Name |
-
----
-
-## 📤 Outputs
-
-Terraform displays:
-
-- EC2 Public IP
-- EC2 Public DNS
-- S3 Bucket Name
-
----
-
-## ⚙️ Terraform Commands
+## ▶️ Deployment
 
 Initialize Terraform:
 
@@ -113,31 +49,19 @@ Initialize Terraform:
 terraform init
 ```
 
-Format Terraform files:
-
-```bash
-terraform fmt
-```
-
-Validate configuration:
-
-```bash
-terraform validate
-```
-
-Preview changes:
+Preview the deployment:
 
 ```bash
 terraform plan
 ```
 
-Create infrastructure:
+Create the infrastructure:
 
 ```bash
 terraform apply
 ```
 
-Destroy infrastructure:
+Destroy the infrastructure:
 
 ```bash
 terraform destroy
@@ -145,98 +69,28 @@ terraform destroy
 
 ---
 
-## 🔐 Security Group Rules
+## 📤 Outputs
 
-### Inbound
-
-| Port | Protocol | Purpose |
-|------|----------|---------|
-| 22 | TCP | SSH Access |
-| 80 | TCP | HTTP (Nginx) |
-
-### Outbound
-
-| Port | Protocol | Purpose |
-|------|----------|---------|
-| All | All | Internet Access |
+- EC2 Public IP
+- EC2 Public DNS
+- S3 Bucket Name
 
 ---
 
-## 🌐 Verify Deployment
-
-### Check EC2 Instance
-
-```bash
-terraform output
-```
-
-### Connect to EC2
-
-Ubuntu:
-
-```bash
-ssh -i terraform-key.pem ubuntu@<PUBLIC_IP>
-```
-
-### Verify Nginx
-
-```bash
-sudo systemctl status nginx
-```
-
-Check installed version:
-
-```bash
-nginx -v
-```
-
-Open in browser:
-
-```
-http://<PUBLIC_IP>
-```
-
-If successful, the default Nginx welcome page will be displayed.
-
----
-
-## 📚 Concepts Learned
+## 📚 What I Learned
 
 - Infrastructure as Code (IaC)
-- AWS Provider Configuration
-- Variables and Outputs
-- Resource Management
+- AWS resource provisioning
+- Terraform variables and outputs
 - Security Groups
-- EC2 Provisioning
-- S3 Bucket Creation
-- User Data Scripts
-- Terraform State Management
-- Git Version Control
+- User Data automation
+- Terraform state management
 
 ---
 
-## 📸 Recommended Screenshots
+## 📷 Architecture
 
-Include the following screenshots in your GitHub repository:
 
-- Terraform Apply Output
-- AWS EC2 Dashboard
-- AWS S3 Dashboard
-- Security Group Rules
-- Nginx Welcome Page
-- Terraform Output
-
----
-
-## 🚀 Future Improvements
-
-- Create a custom VPC and Subnet
-- Add an Internet Gateway and Route Table
-- Use Terraform Modules
-- Store Terraform State in an S3 Backend
-- Configure Remote State Locking using DynamoDB
-- Add IAM Roles for EC2
-- Deploy a custom web application instead of the default Nginx page
 
 ---
 
